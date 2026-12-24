@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.067
+A CAD model can look convincing
+from every angle.
+
+00:00:03.067 --> 00:00:05.784
+But will the design work
+when someone builds it?
+
+00:00:06.054 --> 00:00:13.124
+CADFlow tests that question with 130 professional
+design assignments across five engineering domains.
+
+00:00:13.394 --> 00:00:15.941
+Agents lay out buildings, span rivers,
+
+00:00:15.941 --> 00:00:19.337
+route pipes, assemble mechanisms,
+and design circuit boards.
+
+00:00:19.877 --> 00:00:23.732
+Each assignment starts with an engineering brief
+and supporting files.
+
+00:00:24.002 --> 00:00:27.704
+In FreeCAD or KiCad, an agent
+modifies an editable project
+
+00:00:27.704 --> 00:00:31.775
+and delivers the drawings or parts lists
+the brief asks for.
+
+00:00:32.045 --> 00:00:37.032
+For this belt drive, the agent must fit a guarded
+transmission to two existing pedestals.
+
+00:00:37.302 --> 00:00:39.694
+An independent judge reopens the assembly,
+
+00:00:39.694 --> 00:00:43.280
+tests three shaft spacings,
+and measures the guard clearance.
+
+00:00:43.550 --> 00:00:47.279
+In another submission, a drain looks connected
+when the soil is hidden.
+
+00:00:47.549 --> 00:00:50.065
+Restore the terrain, and the outlet is blocked.
+
+00:00:50.605 --> 00:00:53.163
+Programmatic checks and independent inspection
+
+00:00:53.163 --> 00:00:57.255
+score functional correctness, engineering quality,
+and visual quality.
+
+00:00:57.795 --> 00:01:05.380
+Across twelve frontier models, the strongest agent,
+GPT-6 Astra, averages 71.93 out of 100.
+
+00:01:05.380 --> 00:01:08.089
+Eight models score below fifty.
+
+00:01:08.359 --> 00:01:11.398
+Agents pass more checks for geometry and layout
+
+00:01:11.398 --> 00:01:13.298
+than for manufacturing and maintenance.

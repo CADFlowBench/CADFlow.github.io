@@ -1,0 +1,12 @@
+CADFlow assignment briefs
+
+Copyright (c) 2026 CADFlow contributors.
+
+These 130 Markdown files reproduce the original task text from CADFlow-Dataset
+under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+Each file is named for its CADFlow task ID and preserves the complete source
+text. References to input assets in a brief identify companion files in the
+original dataset.
+
+Full license text: CC-BY-4.0.txt
+Canonical license: https://creativecommons.org/licenses/by/4.0/legalcode.en

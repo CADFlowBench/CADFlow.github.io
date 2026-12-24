@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="CADFlow is a benchmark of 130 professional CAD assignments for multimodal agents. Explore the narrated introduction, native CAD submissions, evaluation protocol, model results, and task briefs.">
+  <meta property="og:title" content="CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows">
+  <meta property="og:description" content="A benchmark of 130 professional CAD assignments across five engineering domains.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="assets/site-preview.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CADFlow assignment counts by domain and three illustrated engineering assignments">
+  <meta name="citation_title" content="CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows">
+  <meta name="citation_author" content="Yuchi Wang">
+  <meta name="citation_author" content="Xinyu Fang">
+  <meta name="citation_author" content="Rongyao Fang">
+  <meta name="citation_author" content="Tiancheng Gu">
+  <meta name="citation_author" content="Weihao Yu">
+  <meta name="citation_author" content="Xilin Wei">
+  <meta name="citation_author" content="Yizhou Wang">
+  <meta name="citation_author" content="Dayiheng Liu">
+  <meta name="citation_author" content="Hongsheng Li">
+  <meta name="citation_author" content="Shuai Bai">
+  <title>CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows</title>
+  <link rel="icon" href="assets/paper/cadflow-mascot.webp" type="image/webp">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="results.css">
+  <link rel="stylesheet" href="media.css">
+  <script defer src="media.js"></script>
+  <script defer src="assets/showcase/catalog.js"></script>
+  <script defer src="showcase.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="assets/briefs/briefs.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="results.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zm1 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zm8-4H4v13"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  </svg>
+  <a class="skip" href="#overview">Skip to paper</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div class="brand-group">
+        <img class="qwen-mark" src="assets/qwen.webp" alt="Qwen" width="34" height="34">
+        <a class="brand" href="#overview" aria-label="CADFlow Bench project home"><img src="assets/paper/cadflow-mascot.webp" alt="" width="32" height="36"><span>CADFlow Bench</span></a>
+      </div>
+      <button type="button" class="icon-button mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Open navigation"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <nav class="menu" id="main-menu" aria-label="Page sections">
+        <a href="#study">Overview</a>
+        <a href="#assignments">Assignments</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#results">Leaderboard</a>
+        <a href="#submissions">Showcase</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="paper-header" id="overview">
+        <div id="paper" class="wrap">
+          <h1><span class="project-title">CAD<span>Flow</span> Bench<span class="visually-hidden">:</span></span> Evaluating Multimodal Agents on <span class="title-phrase">Productivity Tasks</span> via Professional CAD Workflows</h1>
+          <p class="author-list"><span><a href="https://wangyuchi369.github.io/" target="_blank" rel="noopener noreferrer" aria-describedby="equal-note">Yuchi Wang</a><sup>1,2<b aria-hidden="true">*</b></sup></span><span><a href="https://scholar.google.com/citations?user=QZk6nZ8AAAAJ" target="_blank" rel="noopener noreferrer" aria-describedby="equal-note">Xinyu Fang</a><sup>2,3<b aria-hidden="true">*</b></sup></span><span><a href="https://rongyaofang.github.io/" target="_blank" rel="noopener noreferrer" aria-describedby="equal-note">Rongyao Fang</a><sup>2<b aria-hidden="true">*</b></sup></span><span><a href="https://tiancheng-gu.github.io/" target="_blank" rel="noopener noreferrer">Tiancheng Gu</a><sup>2,4</sup></span><span><a href="https://yuyouxixi.github.io/" target="_blank" rel="noopener noreferrer">Weihao Yu</a><sup>2,5</sup></span><br><span><a href="https://wiselnn570.github.io/" target="_blank" rel="noopener noreferrer">Xilin Wei</a><sup>2,6</sup></span><span><a href="https://yizhouwang98.github.io/" target="_blank" rel="noopener noreferrer">Yizhou Wang</a><sup>1,2</sup></span><span><a href="https://liudayiheng.github.io/" target="_blank" rel="noopener noreferrer">Dayiheng Liu</a><sup>2</sup></span><span><a href="https://research.cuhk.edu.hk/en/persons/hongsheng-li/" target="_blank" rel="noopener noreferrer" aria-describedby="corresponding-note">Hongsheng Li</a><sup>1<b aria-hidden="true">†</b></sup></span><span><a href="https://shuaibai623.github.io/" target="_blank" rel="noopener noreferrer" aria-describedby="corresponding-note">Shuai Bai</a><sup>2<b aria-hidden="true">†</b></sup></span></p>
+          <ul class="affiliations"><li><sup>1</sup>MMLab, CUHK</li><li><sup>2</sup>Alibaba Token Foundry</li><li><sup>3</sup>Zhejiang University</li><li><sup>4</sup>University of Sydney</li><li><sup>5</sup>Chinese University of Hong Kong</li><li><sup>6</sup>Fudan University</li></ul>
+          <p class="author-notes">
+            <span id="equal-note"><b aria-hidden="true">*</b> Equal contribution</span>
+            <span id="corresponding-note"><b aria-hidden="true">†</b> Corresponding authors</span>
+            <span>Work done during an internship at Alibaba Token Foundry.</span>
+          </p>
+          <nav class="paper-links" aria-label="Paper resources">
+            <a role="link" aria-disabled="true"><svg class="ico"><use href="#i-paper"/></svg>Paper (PDF)</a>
+            <a role="link" aria-disabled="true"><img src="assets/github.webp" width="18" height="18" alt="">GitHub</a>
+            <a role="link" aria-disabled="true"><img src="assets/huggingface.webp" width="21" height="20" alt="">Hugging Face</a>
+            <a href="#introduction"><svg class="ico"><use href="#i-play"/></svg>Introduction film</a>
+            <a href="#submissions"><svg class="ico"><use href="#i-layers"/></svg>Showcase</a>
+          </nav>
+        </div>
+      </header>
+
+      <figure class="domain-gallery" id="domains" aria-labelledby="gallery-caption">
+        <div class="plate-grid" id="domain-plates">
+          <a class="domain-plate" data-domain="architecture" data-count="28" data-rank="0" href="assets/plates/waterfront.webp" target="_blank" rel="noopener">
+            <span class="plate-meta">Architecture<span class="plate-count"> · 28 assignments</span></span>
+            <span class="plate-view"><img src="assets/plates/waterfront.webp" width="1010" height="477" alt="Glazed two-story visitor center, landscaped paths, and waterfront seating." fetchpriority="high"></span>
+            <span class="plate-name">Waterfront visitor center</span><svg class="ico plate-action" aria-hidden="true"><use href="#i-up"/></svg>
+          </a>
+          <a class="domain-plate" data-domain="mechanical" data-count="63" data-rank="1" href="assets/plates/transport-case.webp" target="_blank" rel="noopener">
+            <span class="plate-meta">Mechanical<span class="plate-count"> · 63 assignments</span></span>
+            <span class="plate-view"><img src="assets/plates/transport-case.webp" width="996" height="740" alt="Orange protective transport case with an extended drawer and nested metal parts." decoding="async"></span>
+            <span class="plate-name">Drawer transport case</span><svg class="ico plate-action" aria-hidden="true"><use href="#i-up"/></svg>
+          </a>
+          <a class="domain-plate" data-domain="electrical" data-count="12" data-rank="2" href="assets/plates/rs485.webp" target="_blank" rel="noopener">
+            <span class="plate-meta">Electrical<span class="plate-count"> · 12 assignments</span></span>
+            <span class="plate-view"><img src="assets/plates/rs485.webp" width="984" height="736" alt="Blue adapter PCB with screw terminals, a chip, and a row of header pins." decoding="async"></span>
+            <span class="plate-name">RS-485 adapter board</span><svg class="ico plate-action" aria-hidden="true"><use href="#i-up"/></svg>
+          </a>
+          <a class="domain-plate" data-domain="civil" data-count="14" data-rank="3" href="assets/plates/truss-bridge.webp" target="_blank" rel="noopener">
+            <span class="plate-meta">Civil<span class="plate-count"> · 14 assignments</span></span>
+            <span class="plate-view"><img src="assets/plates/truss-bridge.webp" width="656" height="371" alt="Blue steel truss bridge crossing a river between landscaped banks." decoding="async"></span>
+            <span class="plate-name">River truss bridge</span><svg class="ico plate-action" aria-hidden="true"><use href="#i-up"/></svg>
+          </a>
+          <a class="domain-plate" data-domain="facilities" data-count="13" data-rank="4" href="assets/plates/pipe-network.webp" target="_blank" rel="noopener">
+            <span class="plate-meta">Facilities<span class="plate-count"> · 13 assignments</span></span>
+            <span class="plate-view"><img src="assets/plates/pipe-network.webp" width="1024" height="857" alt="Two colored pipe routes share a raised rack and pass over service roads." decoding="async"></span>
+            <span class="plate-name">Dual-media pipe network</span><svg class="ico plate-action" aria-hidden="true"><use href="#i-up"/></svg>
+          </a>
+        </div>
+        <figcaption class="gallery-footer" id="gallery-caption">
+          <span class="visually-hidden">Illustrations of professional CAD assignments across five domains.</span>
+          <div class="domain-index" role="group" hidden aria-label="Assignment counts by engineering domain">
+            <div class="domain-total"><strong></strong><span>assignments</span></div>
+            <div class="domain-selectors" role="group" aria-label="Choose an engineering domain"></div>
+          </div>
+          <a class="coverage-link" href="#figure-overview">Figure 1 <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <span class="gallery-controls" hidden>
+            <button type="button" class="plate-prev" aria-label="Previous domain illustration"><svg class="ico" aria-hidden="true"><use href="#i-forward"/></svg></button>
+            <button type="button" class="plate-next" aria-label="Next domain illustration"><svg class="ico" aria-hidden="true"><use href="#i-forward"/></svg></button>
+          </span>
+        </figcaption>
+        <span class="visually-hidden" id="plate-status" role="status"></span>
+      </figure>
+
+      <section id="study" class="article-section chapter" aria-labelledby="study-title">
+        <div class="chapter-heading reading-column">
+          <h2 id="study-title">Can multimodal agents complete professional CAD work?</h2>
+        </div>
+        <section id="introduction" class="intro-film article-section figure-wrap" aria-labelledby="intro-heading">
+          <h3 class="visually-hidden" id="intro-heading">Introduction film</h3>
+          <video id="intro-player" controls playsinline preload="metadata" width="2560" height="1440" poster="assets/films/introduction.webp" src="assets/films/introduction.mp4" aria-label="CADFlow research introduction with English narration">
+            <track kind="captions" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00:00:00.350%20--%3E%2000:00:03.067%0AA%20CAD%20model%20can%20look%20convincing%0Afrom%20every%20angle.%0A%0A00:00:03.067%20--%3E%2000:00:05.784%0ABut%20will%20the%20design%20work%0Awhen%20someone%20builds%20it?%0A%0A00:00:06.054%20--%3E%2000:00:13.124%0ACADFlow%20tests%20that%20question%20with%20130%20professional%0Adesign%20assignments%20across%20five%20engineering%20domains.%0A%0A00:00:13.394%20--%3E%2000:00:15.941%0AAgents%20lay%20out%20buildings,%20span%20rivers,%0A%0A00:00:15.941%20--%3E%2000:00:19.337%0Aroute%20pipes,%20assemble%20mechanisms,%0Aand%20design%20circuit%20boards.%0A%0A00:00:19.877%20--%3E%2000:00:23.732%0AEach%20assignment%20starts%20with%20an%20engineering%20brief%0Aand%20supporting%20files.%0A%0A00:00:24.002%20--%3E%2000:00:27.704%0AIn%20FreeCAD%20or%20KiCad,%20an%20agent%0Amodifies%20an%20editable%20project%0A%0A00:00:27.704%20--%3E%2000:00:31.775%0Aand%20delivers%20the%20drawings%20or%20parts%20lists%0Athe%20brief%20asks%20for.%0A%0A00:00:32.045%20--%3E%2000:00:37.032%0AFor%20this%20belt%20drive,%20the%20agent%20must%20fit%20a%20guarded%0Atransmission%20to%20two%20existing%20pedestals.%0A%0A00:00:37.302%20--%3E%2000:00:39.694%0AAn%20independent%20judge%20reopens%20the%20assembly,%0A%0A00:00:39.694%20--%3E%2000:00:43.280%0Atests%20three%20shaft%20spacings,%0Aand%20measures%20the%20guard%20clearance.%0A%0A00:00:43.550%20--%3E%2000:00:47.279%0AIn%20another%20submission,%20a%20drain%20looks%20connected%0Awhen%20the%20soil%20is%20hidden.%0A%0A00:00:47.549%20--%3E%2000:00:50.065%0ARestore%20the%20terrain,%20and%20the%20outlet%20is%20blocked.%0A%0A00:00:50.605%20--%3E%2000:00:53.163%0AProgrammatic%20checks%20and%20independent%20inspection%0A%0A00:00:53.163%20--%3E%2000:00:57.255%0Ascore%20functional%20correctness,%20engineering%20quality,%0Aand%20visual%20quality.%0A%0A00:00:57.795%20--%3E%2000:01:05.380%0AAcross%20twelve%20frontier%20models,%20the%20strongest%20agent,%0AGPT-6%20Astra,%20averages%2071.93%20out%20of%20100.%0A%0A00:01:05.380%20--%3E%2000:01:08.089%0AEight%20models%20score%20below%20fifty.%0A%0A00:01:08.359%20--%3E%2000:01:11.398%0AAgents%20pass%20more%20checks%20for%20geometry%20and%20layout%0A%0A00:01:11.398%20--%3E%2000:01:13.298%0Athan%20for%20manufacturing%20and%20maintenance.%0A" label="English" srclang="en" default>
+            <a href="assets/films/downloads/CADFlow-introduction-captioned.mp4">Open the introduction film</a>
+          </video>
+        </section>
+
+        <section id="abstract" class="article-section reading-column" aria-labelledby="abstract-title">
+          <h3 class="subsection-heading" id="abstract-title">Abstract</h3>
+          <div class="prose">
+            <p>Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifications, and existing native CAD projects, requiring agents to coordinate interdependent operations in native CAD environments to deliver a coherent design. To evaluate these open-ended deliverables, we combine programmatic checks of explicit constraints with independent agent inspection, scoring functional correctness, engineering quality, and visual quality separately. Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50. While current models can often construct plausible basic geometry, they struggle to maintain coherence across long-horizon workflows and satisfy professional assembly and manufacturing requirements.</p>
+          </div>
+        </section>
+
+        <figure class="overview-figure figure-wrap" id="figure-overview">
+          <a class="overview-image" href="assets/paper/overview.webp" target="_blank" rel="noopener" aria-label="Open Figure 1 at full resolution">
+            <img src="assets/paper/overview.webp" width="2410" height="1263" alt="CADFlow overview. The domain illustrations show 63 mechanical, 28 architecture, 14 civil, 13 facilities, and 12 electrical assignments. The right panels show the workflow, evaluation and model scores against reported token use." loading="lazy">
+          </a>
+          <figcaption><strong>Figure 1.</strong> The left panel illustrates the five engineering domains covered by the 130 assignments. The upper-right panel follows a design brief through modeling, assembly, and evaluation. The lower-right panel plots mean model score against reported token use. <a href="assets/paper/overview.webp" target="_blank" rel="noopener">Full-size figure&nbsp;↗</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="assignments" class="article-section chapter" aria-labelledby="assignments-title">
+        <div class="chapter-heading reading-column">
+          <h2 id="assignments-title">Professional CAD assignments</h2>
+          <p class="prose">Each of the 130 assignments pairs an engineering brief with drawings, component libraries, an existing project, or other supporting materials. The agent works in FreeCAD or KiCad and returns an editable native project with the drawings, parts lists, or other exports the brief calls for.</p>
+        </div>
+        <section id="atlas" class="article-section figure-wrap" aria-labelledby="atlas-title">
+          <div class="reading-column">
+            <h3 class="subsection-heading" id="atlas-title">Six assignment briefs</h3>
+            <p class="prose">Open a brief to read the original design requirements and inspect an example submission. These six examples cover all five domains. <a href="#submissions">Browse all 130 assignments and compare submissions&nbsp;→</a></p>
+          </div>
+          <div class="case-grid" id="case-grid"></div>
+          <noscript><p>See the assignment briefs and illustrated examples in Figures 11–14.</p></noscript>
+        </section>
+
+        <section id="films" class="article-section film-section" aria-labelledby="film-heading">
+          <div class="reading-column film-heading">
+            <h3 class="subsection-heading" id="film-heading">Two assignments on film</h3>
+            <p class="prose">The picnic table film shows the assembly the agent receives. The belt-drive film follows a retrofit from its supplied base to the submitted design and inspection.</p>
+          </div>
+          <div class="film-stage">
+            <figure class="film" id="film-picnic-table">
+              <video width="1280" height="720" controls playsinline preload="metadata" poster="assets/films/picnic-table.webp" src="assets/films/picnic-table.mp4" aria-label="Octagonal picnic table, exploded assembly">
+                <a href="assets/films/picnic-table.mp4">Open the film (MP4)</a>
+              </video>
+              <figcaption><strong>Octagonal picnic table.</strong> A rotating view of the supplied FreeCAD model separates 108 bodies into seven groups, revealing how the tabletop, seating, and supports fit together.</figcaption>
+              <div class="film-tools"><details><summary>Visual description</summary><p>The camera circles the supplied timber table. The tabletop and bench seats rise above their supports, exposing the braces, legs, and ground runners. The groups return to their saved positions. The assignment asks for removable seat supports while preserving the original frame.</p></details><a href="assets/films/picnic-table.mp4" download>Download MP4 <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+            </figure>
+            <figure class="film" id="film-belt-drive">
+              <video width="1280" height="720" controls playsinline preload="metadata" poster="assets/films/belt-drive.webp" src="assets/films/belt-drive.mp4" aria-label="Belt-drive retrofit, native file inspection">
+                <a href="assets/films/belt-drive.mp4">Open the film (MP4)</a>
+              </video>
+              <figcaption><strong>Belt-drive retrofit.</strong> Follow the supplied base, GPT-6 Astra’s submission, and the independent inspection of belt travel and guard clearance in Figure 12.</figcaption>
+              <div class="film-tools"><details><summary>Visual description</summary><p>Two pedestals and an old bracket rotate into view. The paper’s submitted assembly shows a yellow guard and motor. An inspection view exposes the pulleys and belt. The judge checked center distances of 245, 260, and 275 mm. A sectional drawing documents the guard and the paper reports at least 6 mm of clearance.</p></details><a href="assets/films/belt-drive.mp4" download>Download MP4 <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+            </figure>
+          </div>
+          <p class="film-credit">Native geometry by CADFlow contributors (<a href="assets/briefs/CC-BY-4.0.txt">CC BY 4.0</a>). Colors and exploded positions were added for the films. Belt-drive submission and inspection views are from Figure 12.</p>
+        </section>
+      </section>
+
+      <section id="evaluation" class="article-section chapter" aria-labelledby="evaluation-title">
+        <div class="evaluation-wrap">
+          <div class="chapter-heading reading-column">
+            <h2 id="evaluation-title">How submitted designs are evaluated</h2>
+            <p class="prose">Each assignment has its own checklist. A design can have the specified dimensions and still fail in use, so the evaluation combines measurements with inspection of the assembled project.</p>
+          </div>
+          <div class="evaluation-method">
+            <div>
+              <h3 class="evidence-heading" id="evidence-heading">How 5,173 checklist items are assessed</h3>
+              <div class="evidence-cards" role="group" aria-labelledby="evidence-heading">
+                <div class="evidence-card program-card">
+                  <h4>Programmatic checks</h4>
+                  <p><strong>340</strong> checklist items</p>
+                  <p>Code checks whether the native project opens and meets the specified dimensions.</p>
+                </div>
+                <div class="evidence-card inspection-card">
+                  <h4>Independent inspection</h4>
+                  <p><strong>4,833</strong> checklist items</p>
+                  <p>A separate judge opens the submitted files and assesses the remaining requirements.</p>
+                </div>
+              </div>
+            </div>
+            <div class="evaluation-scoring">
+              <h3 class="evidence-heading">Assignment score</h3>
+              <p class="prose">Each functional unit earns credit when all its conditions hold. For each assignment, functional correctness scales the mean of engineering and visual quality.</p>
+              <div class="equation" role="math" aria-label="Assignment score equals functional correctness divided by 100, multiplied by the mean of engineering and visual quality.">
+                <span>Score</span><span>=</span><span class="fraction"><span>Functional</span><span>100</span></span><span>×</span><span class="fraction"><span>Engineering + Visual</span><span>2</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="evaluation-example">
+            <div class="qualitative">
+              <h3>Testing belt adjustment and guard clearance</h3>
+              <p class="prose">Can the shafts move through the required adjustment range while the belt clears its protective guard? The judge can test both conditions by reopening the submitted assembly.</p>
+            </div>
+            <figure class="research-figure">
+              <div class="subfigures drive-figures">
+                <button class="subfigure" type="button" data-drive-view="0" aria-label="Inspect the submitted belt-drive assembly" aria-haspopup="dialog">
+                  <span class="subfigure-image"><img loading="lazy" width="719" height="476" src="assets/hero/belt-drive-assembly.webp" alt="Belt-drive retrofit with its protective guard installed."></span>
+                  <span class="subfigure-label"><i>(a)</i> Submitted assembly</span>
+                </button>
+                <button class="subfigure" type="button" data-drive-view="1" aria-label="Inspect the belt and pulley mechanism" aria-haspopup="dialog">
+                  <span class="subfigure-image"><img loading="lazy" width="681" height="344" src="assets/hero/belt-drive-inspection.webp" alt="Inspection view of the pulleys and belt path."></span>
+                  <span class="subfigure-label"><i>(b)</i> Native inspection</span>
+                </button>
+                <button class="subfigure" type="button" data-drive-view="2" aria-label="Inspect the dimensioned belt-drive drawing" aria-haspopup="dialog">
+                  <span class="subfigure-image"><img loading="lazy" width="1700" height="997" src="assets/paper/belt-drawing-light.webp" alt="Dimensioned front and sectional views from the agent's engineering drawing."></span>
+                  <span class="subfigure-label"><i>(c)</i> Engineering drawing</span>
+                </button>
+              </div>
+              <figcaption><strong>Belt-drive retrofit.</strong> GPT-6 Astra fitted an adjustable transmission to the supplied base. <a href="assets/submissions/drive.mp4">Watch the submitted model rotate&nbsp;↗</a> The judge reopened the native assembly, tested shaft-center distances of 245, 260, and 275&nbsp;mm, and verified a minimum guard clearance of 6&nbsp;mm (Fig.&nbsp;12).</figcaption>
+            </figure>
+          </div>
+          <div class="evaluation-example">
+            <div class="qualitative">
+              <h3>Checking whether a terrace drain can discharge</h3>
+              <p class="prose">In a retaining-terrace submission by GPT-6.1 Sol, the pipe and discharge channel look connected when viewed in isolation. Restoring the terrain reveals that soil fills the channel.</p>
+            </div>
+            <figure class="research-figure outlet-figure">
+              <div class="subfigures outlet-figures">
+                <button class="subfigure" type="button" data-outlet-view="0" aria-label="Inspect the outlet with the terrain hidden" aria-haspopup="dialog">
+                  <span class="subfigure-image"><img loading="lazy" width="663" height="547" src="assets/examples/outlet-exposed.webp" alt="Outlet pipe and V-shaped channel with the surrounding soil hidden."></span>
+                  <span class="subfigure-label"><i>(a)</i> Terrain hidden</span>
+                </button>
+                <button class="subfigure" type="button" data-outlet-view="1" aria-label="Inspect the outlet in the assembled terrain" aria-haspopup="dialog">
+                  <span class="subfigure-image"><img loading="lazy" width="772" height="678" src="assets/examples/outlet-assembled.webp" alt="The restored soil fills the intended channel."></span>
+                  <span class="subfigure-label"><i>(b)</i> Terrain restored</span>
+                </button>
+              </div>
+              <figcaption><strong>Discharge continuity.</strong> All three point-in-solid probes, placed 1&nbsp;mm above the intended channel floor, fell inside the terrain. The submitted assembly failed the drainage requirement (Fig.&nbsp;13).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="article-section chapter" aria-labelledby="results-title">
+        <div class="figure-wrap">
+          <div class="chapter-heading reading-column">
+            <h2 id="results-title">How well do current agents perform?</h2>
+            <p class="prose">Eight of the twelve models score below 50 overall. Across models, 80.7% of geometry and layout units pass, compared with 50.3% of manufacturing and maintenance units.</p>
+          </div>
+          <section id="leaderboard" aria-labelledby="leaderboard-title" hidden>
+            <div class="rank-heading"><h3 class="subsection-heading" id="leaderboard-title">Model leaderboard</h3><span class="rank-context"></span></div>
+            <div class="rank-controls" role="group" aria-label="Leaderboard measure">
+              <button type="button" data-rank-key="overall" aria-pressed="true">Overall</button>
+              <button type="button" data-rank-key="functional" aria-pressed="false">Functional</button>
+              <button type="button" data-rank-key="engineering" aria-pressed="false">Engineering</button>
+              <button type="button" data-rank-key="visual" aria-pressed="false">Visual</button>
+              <select aria-label="Rank models by overall score within an engineering domain"><option value="">By domain</option></select>
+            </div>
+            <div class="rank-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+            <ol class="rank-list" aria-label="Models ranked by score"></ol>
+            <p class="rank-source"></p><span class="visually-hidden rank-status" role="status"></span>
+          </section>
+          <section id="pareto" aria-labelledby="pareto-title" hidden>
+            <div class="rank-heading">
+              <h3 class="subsection-heading" id="pareto-title">Performance vs. resource use</h3>
+              <div class="rank-controls" role="group" aria-label="Resource per assignment">
+                <button type="button" data-resource="tokens" aria-pressed="true">Tokens</button>
+                <button type="button" data-resource="turns" aria-pressed="false">Turns</button>
+                <button type="button" data-resource="tools" aria-pressed="false">Tool calls</button>
+              </div>
+            </div>
+            <p class="pareto-finding" aria-live="polite"></p>
+            <figure aria-labelledby="pareto-title">
+              <div class="plot-key"><span>Overall score ↑</span><span>Pareto frontier</span></div>
+              <div class="plot">
+                <svg aria-hidden="true"></svg>
+                <div class="plot-models" role="group" aria-label="Model scores and resource use"></div>
+                <div class="plot-tip" aria-hidden="true" hidden></div>
+              </div>
+              <div class="plot-axis"></div>
+              <figcaption>Each point shows one model’s averages over 130 assignments. Models on the frontier achieve the highest score for their resource budget (Table&nbsp;1).</figcaption>
+            </figure>
+            <details>
+              <summary>Experimental setup</summary>
+              <p>All models worked in identically configured FreeCAD or KiCad environments at their highest supported reasoning effort, with up to 12 hours and 500 turns per assignment. The two GPT models ran in Codex CLI. The other ten ran in Claude Code. An independent GPT-6 Astra judge and programmatic checks assessed the submitted files.</p>
+              <p>Resource use covers the generation stage. Token counts include input, cache reads and writes, output, and reasoning, as reported by each API.</p>
+            </details>
+          </section>
+          <noscript><p>See the complete results in Table 1 of the paper.</p></noscript>
+        </div>
+
+      </section>
+
+      <section id="submissions" class="article-section chapter" aria-labelledby="submissions-title">
+        <div class="submissions">
+          <div class="chapter-heading reading-column"><h2 id="submissions-title">Submission showcase</h2>
+            <p class="prose">Explore <strong id="showcase-totals">native submissions across five engineering domains</strong>. Open a design to see it in detail, read the original brief, or compare two models side by side.</p>
+          </div>
+          <div class="showcase-browser" hidden>
+            <div class="showcase-toolbar">
+              <div class="showcase-domains" role="group" aria-label="Filter submissions by domain"></div>
+              <div class="showcase-search">
+                <label><span class="visually-hidden">Find an assignment</span><input type="search" id="work-search" placeholder="Search by title or ID" autocomplete="off"></label>
+                <label><span class="visually-hidden">Model</span><select id="work-model"><option value="">All models</option></select></label>
+              </div>
+            </div>
+            <div class="showcase-summary">
+              <p class="showcase-count" role="status"></p>
+              <label><input id="work-films" type="checkbox">360° films only</label>
+            </div>
+            <div class="works-grid" id="work-grid"></div>
+            <div class="works-end">
+              <span>Selected examples in Figure 14</span>
+              <div class="work-actions">
+                <button class="work-collapse" type="button" aria-controls="work-grid" hidden>Collapse ↑</button>
+                <button class="work-more" type="button" aria-controls="work-grid">Show more assignments</button>
+              </div>
+            </div>
+          </div>
+          <noscript>
+            <p>Selected submissions from Figure 14. Enable JavaScript to browse the full collection and compare models.</p>
+          <div class="works-grid">
+              <a class="submitted-work" href="assets/submissions/v21-whole_building-04.webp" target="_blank" rel="noopener" data-task="V21-WHOLE_BUILDING-04" data-field="Architecture" data-film="school" data-panel="j">
+                <span class="submitted-img"><img src="assets/submissions/v21-whole_building-04.webp" width="796" height="525" loading="lazy" alt="School extension"><span class="work-format" aria-hidden="true">▷  360°</span></span>
+                <span class="work-caption"><span class="work-field">Architecture</span><span class="submitted-name">School extension</span><small>GPT-6 Astra</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v9-d200-006.webp" target="_blank" rel="noopener" data-task="V9-D200-006" data-field="Mechanical" data-film="hub" data-panel="t">
+                <span class="submitted-img"><img src="assets/submissions/v9-d200-006.webp" width="584" height="696" loading="lazy" alt="Indexing hub"><span class="work-format" aria-hidden="true">▷  360°</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Indexing hub</span><small>GPT-6 Astra</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-bridge_design-06.webp" target="_blank" rel="noopener" data-task="V21-BRIDGE_DESIGN-06" data-field="Civil" data-film="bridge" data-panel="m">
+                <span class="submitted-img"><img src="assets/submissions/v21-bridge_design-06.webp" width="654" height="414" loading="lazy" alt="Pedestrian bridge"><span class="work-format" aria-hidden="true">▷  360°</span></span>
+                <span class="work-caption"><span class="work-field">Civil</span><span class="submitted-name">Pedestrian bridge</span><small>GPT-6.1 Sol</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v23-e12.webp" target="_blank" rel="noopener" data-task="V23-E12" data-field="Electrical" data-film="" data-panel="r">
+                <span class="submitted-img"><img src="assets/submissions/v23-e12.webp" width="2400" height="1921" loading="lazy" alt="Kelvin measurement PCB"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Electrical</span><span class="submitted-name">Kelvin measurement PCB</span><small>Claude Opus 5.5</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-engineering_systems-02.webp" target="_blank" rel="noopener" data-task="V21-ENGINEERING_SYSTEMS-02" data-field="Facilities" data-film="plant" data-panel="o">
+                <span class="submitted-img"><img src="assets/submissions/v21-engineering_systems-02.webp" width="810" height="490" loading="lazy" alt="District energy plant"><span class="work-format" aria-hidden="true">▷  360°</span></span>
+                <span class="work-caption"><span class="work-field">Facilities</span><span class="submitted-name">District energy plant</span><small>GPT-6 Astra</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v23-a03.webp" target="_blank" rel="noopener" data-task="V23-A03" data-field="Mechanical" data-film="cart" data-panel="b">
+                <span class="submitted-img"><img src="assets/submissions/v23-a03.webp" width="524" height="778" loading="lazy" alt="Mobile tool cart"><span class="work-format" aria-hidden="true">▷  360°</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Mobile tool cart</span><small>GPT-6 Astra</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-residential_layout-14.webp" target="_blank" rel="noopener" data-task="V21-RESIDENTIAL_LAYOUT-14" data-field="Architecture" data-film="" data-panel="h">
+                <span class="submitted-img"><img src="assets/submissions/v21-residential_layout-14.webp" width="814" height="538" loading="lazy" alt="Courtyard dwelling"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Architecture</span><span class="submitted-name">Courtyard dwelling</span><small>GPT-6.1 Sol</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v23-c10.webp" target="_blank" rel="noopener" data-task="V23-C10" data-field="Civil" data-film="" data-panel="n">
+                <span class="submitted-img"><img src="assets/submissions/v23-c10.webp" width="780" height="548" loading="lazy" alt="Irrigation gate and bypass"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Civil</span><span class="submitted-name">Irrigation gate and bypass</span><small>GPT-6.1 Sol</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v23-a02.webp" target="_blank" rel="noopener" data-task="V23-A02" data-field="Mechanical" data-film="" data-panel="a">
+                <span class="submitted-img"><img src="assets/submissions/v23-a02.webp" width="752" height="696" loading="lazy" alt="Analyzer enclosure"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Analyzer enclosure</span><small>GPT-6.1 Sol</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v23-a05.webp" target="_blank" rel="noopener" data-task="V23-A05" data-field="Mechanical" data-film="" data-panel="c">
+                <span class="submitted-img"><img src="assets/submissions/v23-a05.webp" width="726" height="558" loading="lazy" alt="Handheld instrument"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Handheld instrument</span><small>Claude Opus 5.5</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v9-d200-037.webp" target="_blank" rel="noopener" data-task="V9-D200-037" data-field="Mechanical" data-film="" data-panel="d">
+                <span class="submitted-img"><img src="assets/submissions/v9-d200-037.webp" width="598" height="639" loading="lazy" alt="Quick-clean guide drum"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Quick-clean guide drum</span><small>Gemini 4 Carbon</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v9-d200-129.webp" target="_blank" rel="noopener" data-task="V9-D200-129" data-field="Mechanical" data-film="" data-panel="e">
+                <span class="submitted-img"><img src="assets/submissions/v9-d200-129.webp" width="595" height="629" loading="lazy" alt="Rope guide wheel"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Rope guide wheel</span><small>GPT-6 Astra</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v23-a08.webp" target="_blank" rel="noopener" data-task="V23-A08" data-field="Mechanical" data-film="" data-panel="f">
+                <span class="submitted-img"><img src="assets/submissions/v23-a08.webp" width="676" height="537" loading="lazy" alt="Cooling manifold"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Cooling manifold</span><small>GPT-6.1 Sol</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-residential_layout-04.webp" target="_blank" rel="noopener" data-task="V21-RESIDENTIAL_LAYOUT-04" data-field="Architecture" data-film="" data-panel="g">
+                <span class="submitted-img"><img src="assets/submissions/v21-residential_layout-04.webp" width="772" height="658" loading="lazy" alt="Accessible apartment"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Architecture</span><span class="submitted-name">Accessible apartment</span><small>Claude Opus 5.5</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-whole_building-01.webp" target="_blank" rel="noopener" data-task="V21-WHOLE_BUILDING-01" data-field="Architecture" data-film="library" data-panel="i">
+                <span class="submitted-img"><img src="assets/submissions/v21-whole_building-01.webp" width="808" height="525" loading="lazy" alt="Community library"><span class="work-format" aria-hidden="true">▷  360°</span></span>
+                <span class="work-caption"><span class="work-field">Architecture</span><span class="submitted-name">Community library</span><small>GPT-6.1 Sol</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-whole_building-03.webp" target="_blank" rel="noopener" data-task="V21-WHOLE_BUILDING-03" data-field="Architecture" data-film="waterfront" data-panel="k">
+                <span class="submitted-img"><img src="assets/submissions/v21-whole_building-03.webp" width="798" height="486" loading="lazy" alt="Waterfront visitor center"><span class="work-format" aria-hidden="true">▷  360°</span></span>
+                <span class="work-caption"><span class="work-field">Architecture</span><span class="submitted-name">Waterfront visitor center</span><small>Claude Opus 5.5</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-whole_building-09.webp" target="_blank" rel="noopener" data-task="V21-WHOLE_BUILDING-09" data-field="Architecture" data-film="" data-panel="l">
+                <span class="submitted-img"><img src="assets/submissions/v21-whole_building-09.webp" width="776" height="589" loading="lazy" alt="Atrium office"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Architecture</span><span class="submitted-name">Atrium office</span><small>Claude Opus 5.5</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v21-engineering_systems-10.webp" target="_blank" rel="noopener" data-task="V21-ENGINEERING_SYSTEMS-10" data-field="Facilities" data-film="" data-panel="p">
+                <span class="submitted-img"><img src="assets/submissions/v21-engineering_systems-10.webp" width="809" height="487" loading="lazy" alt="Processing facility"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Facilities</span><span class="submitted-name">Processing facility</span><small>GPT-6.1 Sol</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v23-e02.webp" target="_blank" rel="noopener" data-task="V23-E02" data-field="Electrical" data-film="" data-panel="q">
+                <span class="submitted-img"><img src="assets/submissions/v23-e02.webp" width="2400" height="1921" loading="lazy" alt="Power distribution PCB"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Electrical</span><span class="submitted-name">Power distribution PCB</span><small>GPT-6 Astra</small></span>
+              </a>
+              <a class="submitted-work" href="assets/submissions/v9-d50-016.webp" target="_blank" rel="noopener" data-task="V9-D50-016" data-field="Mechanical" data-film="" data-panel="s">
+                <span class="submitted-img"><img src="assets/submissions/v9-d50-016.webp" width="538" height="443" loading="lazy" alt="Bayonet coupling"><span class="work-format" aria-hidden="true">↗</span></span>
+                <span class="work-caption"><span class="work-field">Mechanical</span><span class="submitted-name">Bayonet coupling</span><small>GPT-6.1 Sol</small></span>
+              </a>
+          </div>
+          </noscript>
+        </div>
+      </section>
+
+      <footer id="citation" class="article-section reading-column" aria-labelledby="cite-heading">
+        <div class="citation-heading"><h2 id="cite-heading">BibTeX</h2>
+          <div class="citation-actions">
+            <button type="button" class="text-link" id="copy-citation"><svg class="ico"><use href="#i-copy"/></svg>Copy</button>
+            <a class="text-link" href="assets/cadflow.bib" download>Download .bib <svg class="ico"><use href="#i-down"/></svg></a>
+          </div>
+        </div>
+        <pre id="citation-text">@misc{wang2026cadflow,
+  title  = {{CADFlow}: Evaluating Multimodal Agents on Productivity Tasks via Professional {CAD} Workflows},
+  author = {Wang, Yuchi and Fang, Xinyu and Fang, Rongyao and Gu, Tiancheng and Yu, Weihao and Wei, Xilin and Wang, Yizhou and Liu, Dayiheng and Li, Hongsheng and Bai, Shuai},
+  year   = {2026},
+  note   = {Manuscript}
+}</pre>
+        <span id="copy-status" role="status"></span>
+      </footer>
+    </article>
+  </main>
+  <footer class="footer wrap" id="footer">
+    <a class="footer-brand" href="#overview">
+      <img src="assets/paper/cadflow-mascot.webp" alt="" width="230" height="256">
+      CADFlow
+    </a>
+    <a href="#overview">Back to top ↑</a>
+  </footer>
+  <dialog class="detail-dialog work-dialog" id="work-dialog" aria-labelledby="work-name">
+    <div class="dialog-head"><span class="mono work-meta"></span><button class="icon-button close-dialog" type="button" aria-label="Close submission"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="work-heading">
+      <h2 id="work-name"></h2>
+      <button type="button" class="work-compare" aria-controls="work-pair">Compare models</button>
+    </div>
+    <div class="work-pair" id="work-pair">
+      <div class="work-pane" data-pane="first">
+        <label>Submission A<select aria-label="First model"></select></label>
+        <div class="work-media"><img class="work-image" alt=""><video class="work-video" controls playsinline preload="none" aria-label="Rotating view of the native submission" hidden></video></div>
+        <div class="pane-links"><div class="work-views" role="group" aria-label="Submission views"><button type="button" data-kind="image" aria-pressed="true">Image</button><button type="button" data-kind="film" aria-pressed="false">360° film</button></div><a class="work-file" target="_blank" rel="noopener">Full-size image ↗</a></div>
+      </div>
+      <div class="work-pane" data-pane="second">
+        <label>Submission B<select aria-label="Comparison model"></select></label>
+        <div class="work-media"><img class="work-image" alt=""><video class="work-video" controls playsinline preload="none" aria-label="Rotating view of the native submission" hidden></video></div>
+        <div class="pane-links"><div class="work-views" role="group" aria-label="Comparison views"><button type="button" data-kind="image" aria-pressed="true">Image</button><button type="button" data-kind="film" aria-pressed="false">360° film</button></div><a class="work-file" target="_blank" rel="noopener">Full-size image ↗</a></div>
+      </div>
+    </div>
+    <details class="showcase-brief"><summary>Original assignment brief</summary><div class="work-brief-text"></div><a class="complete-brief" download>Download full brief (.md)</a> · <a href="assets/briefs/CC-BY-4.0.txt">CADFlow contributors · CC BY 4.0</a></details>
+    <div class="work-links"><span class="work-page"></span><span><button type="button" class="work-prev">← Previous assignment</button><button type="button" class="work-next">Next assignment →</button></span></div>
+  </dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-name" class="detail-dialog">
+    <div class="dialog-head"><span id="detail-meta" class="mono"></span><button type="button" class="icon-button close-dialog" aria-label="Close viewer"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="detail-heading"><h2 id="detail-name"></h2><div id="detail-byline"></div></div>
+    <p id="detail-brief"></p>
+    <figure class="detail-figure"><div id="detail-stage"><img id="detail-image" alt=""></div><figcaption><span><span id="detail-role"></span><span id="detail-view-source"></span></span><a class="text-link" id="view-full-image" target="_blank" rel="noopener">Full-size image <svg class="ico"><use href="#i-up"/></svg></a></figcaption></figure>
+    <div class="detail-foot"><div id="detail-views" class="detail-views" role="group" aria-label="Available views"></div><span id="detail-source"></span></div>
+    <details class="brief-disclosure" id="original-brief"><summary><span>Original task brief <small id="brief-language"></small></span><svg class="ico"><use href="#i-plus"/></svg></summary><pre id="brief-text" tabindex="0" aria-label="Original assignment text"></pre><div class="brief-links"><a class="text-link" id="download-brief" download>Download Markdown <svg class="ico"><use href="#i-down"/></svg></a><a href="assets/briefs/CC-BY-4.0.txt" target="_blank" rel="noopener">CADFlow contributors · CC BY 4.0</a></div></details>
+  </dialog>
+</body>
+</html>
